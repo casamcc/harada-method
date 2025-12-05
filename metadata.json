@@ -1,0 +1,5 @@
+{
+  "name": "Ohtani Vision: Harada Method Tool",
+  "description": "A digital implementation of the Harada Method 64-chart used by Shohei Ohtani to achieve goals, featuring AI assistance for generating pillars and tasks.",
+  "requestFramePermissions": []
+}
