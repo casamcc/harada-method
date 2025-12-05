@@ -7,25 +7,32 @@ import { getFirestore, Firestore } from 'firebase/firestore';
 function getFirebaseConfig() {
   // Only access process.env in browser
   if (typeof window !== 'undefined') {
-    return {
-      apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyC08QRx2hahzopj46GKlED2wWSS_11-OuU",
-      authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "trading-dashboard-f53d9.firebaseapp.com",
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "trading-dashboard-f53d9",
-      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "trading-dashboard-f53d9.firebasestorage.app",
-      messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "456393210855",
-      appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:456393210855:web:41b2fd600a35122b6bdb42",
-      measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-KCN1H8TMK9"
+    const config = {
+      apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+      authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+      appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+      measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
     };
+
+    // Validate that all required config values are present
+    if (!config.apiKey || !config.projectId) {
+      throw new Error('Missing required Firebase configuration. Please set NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID environment variables.');
+    }
+
+    return config;
   }
-  // Return fallback config during SSR/build
+  // Return empty config during SSR/build (won't be used)
   return {
-    apiKey: "AIzaSyC08QRx2hahzopj46GKlED2wWSS_11-OuU",
-    authDomain: "trading-dashboard-f53d9.firebaseapp.com",
-    projectId: "trading-dashboard-f53d9",
-    storageBucket: "trading-dashboard-f53d9.firebasestorage.app",
-    messagingSenderId: "456393210855",
-    appId: "1:456393210855:web:41b2fd600a35122b6bdb42",
-    measurementId: "G-KCN1H8TMK9"
+    apiKey: '',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: '',
+    measurementId: ''
   };
 }
 
